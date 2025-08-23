@@ -3,9 +3,22 @@ Given an integer array `nums`, return an array output where `output[i]` is the p
 
 Each product is guaranteed to fit in a 32-bit integer.
 
-# Solution
+## Solution
+We need to compute the product of all elements except the current one.
+The tricky part is `handling zeros`.
 
-# Code Implementation
+*Step 1*. Count zeros and compute product of non-zero numbers
+
+ *Step 2*. Initialize `totalProduct = 1` and `zeroCount = 0`.
+
+ *Step 3*. Iterate through the array:
+
+*Last Step*
+If the number is `zero`, increment `zeroCount`.
+
+Otherwise, multiply it into `totalProduct`.
+
+## Code Implementation
 ```java
 class Solution {
     public int[] productExceptSelf(int[] nums) {
@@ -38,3 +51,4 @@ class Solution {
     }
 }  
 ```
+Author Alcom01
