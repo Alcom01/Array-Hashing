@@ -30,8 +30,34 @@ private static boolean isAnagram(String s, String t){
             countT.put(t.charAt(i),countT.getOrDefault(t.charAt(i),0)+1);
 
         }
-        // check if each character occurred same amount time in each string.
+        // check if each character occurred same amount of time in each string.
         return countS.equals(countT);
 
     }
 ````
+## Why HashMap version is O(n + m)
+
+Building the maps (the loop):
+
+You go through all characters of both strings (s and t) at the same time.
+
+Each `put` or `getOrDefault` in a HashMap is ***O(1)*** on average.
+
+Doing this for all `n` characters → ***O(n)***.
+
+Comparing the two maps `(countS.equals(countT))`:
+
+The equals method checks each entry in one map against the other.
+
+If there are `m` distinct characters (keys), it needs to check all of them.
+→ ***O(m)***.
+
+✅ Total:
+
+Work for loop: ***O(n)***
+
+Work for map comparison: ***O(m)***
+
+Together: ***O(n + m)***
+
+Author Alcom01
